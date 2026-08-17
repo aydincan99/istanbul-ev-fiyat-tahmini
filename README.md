@@ -1,69 +1,85 @@
-## İstanbul Ev Fiyat Tahmini
+# İstanbul Ev Fiyat Tahmini
 
-Bu repo, İstanbul için ev fiyat tahmini yapan bir **Makine Öğrenmesi + Streamlit** projesidir.  
-Arka planda `RandomForestRegressor` modeli kullanılır, arayüz ise `Streamlit` ile hazırlanmış koyu temalı modern bir web uygulamasıdır.
+İstanbul emlak piyasası için makine öğrenmesi tabanlı ev fiyat tahmin uygulaması. RandomForest regresyon modeli ile konut özelliklerinden fiyat tahmini yapılır; koyu temalı Streamlit arayüzü üzerinden sunulur.
 
-### Proje Yapısı
+**Teknolojiler:** Python · Streamlit · scikit-learn · Pandas · Joblib
 
-- **app.py**: Streamlit ile hazırlanmış web arayüzü. Kullanıcıdan ilçe, metrekare, oda sayısı ve çeşitli ev özelliklerini alıp tahmini fiyatı gösterir.
-- **tahmin.py**: Veri setinden modeli eğitir ve `model/ev_model.pkl` olarak kaydeder.
-- **data/processed_turkish_house_sales.csv**: Eğitim ve tahminler için kullanılan işlenmiş veri seti.
-- **model/ev_model.pkl**: Eğitilmiş model dosyası (lokalde üretilir, `.gitignore` ile ignore edilir).
-- **requirements.txt**: Gerekli Python paketleri.
+---
 
-### Kurulum
+## Geliştirici
 
-1. **Repo’yu klonla**
+**Aydın Candemiır**
+
+---
+
+## Özellikler
+
+- RandomForest regresyon ile fiyat tahmini
+- Girdi parametreleri: ilçe, metrekare, oda sayısı, dubleks, deniz manzarası, site içi, havuz, bina yaşı
+- Model eğitim metrikleri (MAE, MSE)
+- Koyu temalı, responsive Streamlit arayüzü
+- Yeniden eğitilebilir pipeline (`tahmin.py`)
+
+---
+
+## Gereksinimler
+
+- Python 3.10 veya üzeri
+- `data/processed_turkish_house_sales.csv` veri seti
+
+---
+
+## Kurulum
 
 ```bash
-git clone https://github.com/<kullanici_adi>/<repo_adi>.git
-cd <repo_adi>
-```
-
-2. **Sanal ortam (önerilir)**
-
-```bash
+git clone https://github.com/aydincan99/istanbul-ev-fiyat-tahmini.git
+cd istanbul-ev-fiyat-tahmini
 python -m venv .venv
-.venv\Scripts\activate  # Windows
-# source .venv/bin/activate  # Mac/Linux
 ```
 
-3. **Bağımlılıkları yükle**
+**Windows:** `.venv\Scripts\activate`  
+**macOS / Linux:** `source .venv/bin/activate`
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -U pip
+python -m pip install -r requirements.txt
 ```
 
-### Modeli Eğitme
+---
 
-`data/processed_turkish_house_sales.csv` dosyası mevcutsa, modeli eğitmek için:
+## Model eğitimi
 
 ```bash
 python tahmin.py
 ```
 
-Bu komut çalıştıktan sonra `model/ev_model.pkl` dosyası oluşur.
+Eğitilmiş model `model/ev_model.pkl` olarak kaydedilir.
 
-### Uygulamayı Çalıştırma
+---
 
-Model dosyası oluşturulduktan sonra Streamlit arayüzünü başlatmak için:
+## Uygulamayı çalıştırma
 
 ```bash
 streamlit run app.py
 ```
 
-Tarayıcıda açılan sayfadan:
+Tarayıcı: **http://localhost:8501**
 
-- İlçe
-- Metrekare
-- Oda sayısı
-- Dubleks, deniz manzarası, site içi, havuz vb. özellikler
-- Bina yaşı aralığı
+Arayüzden ilçe, metrekare, oda sayısı ve konut özelliklerini girerek tahmini fiyatı görüntüleyebilirsiniz.
 
-bilgilerini girerek tahmini ev fiyatını görebilirsin.
+---
 
-### Notlar
+## Proje yapısı
 
-- `model/` klasörü ve `.pkl` dosyaları versiyon kontrolüne dahil edilmez (yeniden üretilebilir).
-- Büyük veya hassas veri dosyalarını (`data/` altına gelecek yeni dataset’ler vb.) GitHub’a yüklerken boyut ve gizlilik açısından dikkat etmen önerilir.
+| Dosya / klasör | Açıklama |
+|---|---|
+| `app.py` | Streamlit tahmin arayüzü |
+| `tahmin.py` | Model eğitim scripti |
+| `data/processed_turkish_house_sales.csv` | İşlenmiş eğitim veri seti |
+| `model/ev_model.pkl` | Eğitilmiş model (yerelde üretilir) |
 
+---
+
+## Lisans
+
+Eğitim ve portfolyo amaçlıdır.
