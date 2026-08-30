@@ -19,6 +19,13 @@ env/
 # Models
 model/*.pkl
 
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
 # OS files
 Thumbs.db
 .DS_Store
